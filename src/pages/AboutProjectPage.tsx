@@ -50,7 +50,7 @@ export function AboutProjectPage() {
 
         <div className="mt-6 flex flex-wrap gap-3">
           <a
-            href="https://github.com"
+            href="https://github.com/ybham99/Kidowear-Proyek-Toko-Baju.git"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-charcoal px-5 py-2.5 text-sm font-bold text-white transition hover:bg-charcoal/90"

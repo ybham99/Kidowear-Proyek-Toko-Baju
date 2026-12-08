@@ -75,7 +75,7 @@ function GarmentHangerPhoto({
           <rect x="25" y="17" width="14" height="9" rx="4" fill="#B88958" />
         </svg>
 
-        <div className="relative h-48 w-full overflow-hidden rounded-b-xl bg-white shadow-xs ring-1 ring-black/10 sm:h-60">
+        <div className="relative h-48 w-full overflow-hidden rounded-b-xl bg-white shadow-xs ring-1 ring-black/10 dark:ring-white/10 sm:h-60">
           <img
             src={product.images[0]}
             alt=""
@@ -119,7 +119,7 @@ function GarmentHangerPhoto({
         />
       </svg>
 
-      <div className="relative -mt-1 aspect-4/5 w-full overflow-hidden rounded-2xl bg-white shadow-[0_16px_30px_-8px_rgba(45,49,66,0.22)] ring-1 ring-black/10">
+      <div className="relative -mt-1 aspect-4/5 w-full overflow-hidden rounded-2xl bg-white shadow-[0_16px_30px_-8px_rgba(45,49,66,0.22)] ring-1 ring-black/10 dark:ring-white/10">
         <img
           src={activeImage}
           alt={`${product.name} - warna ${selectedColor.name}`}
@@ -131,7 +131,7 @@ function GarmentHangerPhoto({
         <div className="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-extrabold text-charcoal shadow-2xs backdrop-blur-xs">
           <span
             aria-hidden="true"
-            className="h-2.5 w-2.5 rounded-full border border-black/20"
+            className="h-2.5 w-2.5 rounded-full border border-black/20 dark:border-white/25"
             style={{ backgroundColor: selectedColor.hex }}
           />
           <span>{selectedColor.name}</span>
@@ -177,7 +177,7 @@ export function InteractiveClosetRack() {
   return (
     <section
       aria-label="Rak pakaian anak interaktif"
-      className="relative overflow-hidden rounded-3xl border border-cream-dark bg-linear-to-b from-[#F5F5F4] via-[#EFEFEE] to-[#E7E6E4] px-3 py-6 shadow-xs sm:px-8 sm:py-9"
+      className="relative overflow-hidden rounded-3xl border border-cream-dark bg-linear-to-b from-[#F5F5F4] via-[#EFEFEE] to-[#E7E6E4] px-3 py-6 shadow-xs transition-colors duration-300 dark:from-[#1D202B] dark:via-[#181B24] dark:to-[#13161E] sm:px-8 sm:py-9"
     >
       <div className="flex items-center justify-between">
         <span className="rounded-full bg-white/80 px-3 py-1 text-[11px] font-bold tracking-wider text-charcoal/70 uppercase">
@@ -344,7 +344,7 @@ export function InteractiveClosetRack() {
             <button
               type="button"
               onClick={() => setIsInspecting(true)}
-              className="mt-3 rounded-full bg-white px-5 py-2 text-[11px] font-extrabold tracking-widest text-charcoal uppercase shadow-xs ring-1 ring-black/10 transition hover:bg-charcoal hover:text-white"
+              className="mt-3 rounded-full bg-white px-5 py-2 text-[11px] font-extrabold tracking-widest text-charcoal uppercase shadow-xs ring-1 ring-black/10 transition hover:bg-charcoal hover:text-white dark:ring-white/15 dark:hover:bg-coral dark:hover:text-white"
             >
               Lihat Detail
             </button>
@@ -362,11 +362,11 @@ export function InteractiveClosetRack() {
             <div
               role="group"
               aria-label="Pilih foto tampilan pakaian"
-              className="relative mt-3.5 inline-grid grid-cols-2 rounded-full bg-white p-1 shadow-xs ring-1 ring-black/10"
+              className="relative mt-3.5 inline-grid grid-cols-2 rounded-full bg-white p-1 shadow-xs ring-1 ring-black/10 dark:ring-white/15"
             >
               <span
                 aria-hidden="true"
-                className={`absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-charcoal transition-transform duration-300 ease-out ${
+                className={`absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-full bg-charcoal transition-transform duration-300 ease-out dark:bg-coral ${
                   viewSide === 'back'
                     ? 'translate-x-[calc(100%+4px)]'
                     : 'translate-x-0'
@@ -403,7 +403,7 @@ export function InteractiveClosetRack() {
               <button
                 type="button"
                 onClick={handleExitInspection}
-                className="rounded-full bg-white px-4 py-2 text-xs font-bold text-charcoal ring-1 ring-black/10 transition hover:bg-cream"
+                className="rounded-full bg-white px-4 py-2 text-xs font-bold text-charcoal ring-1 ring-black/10 transition hover:bg-cream dark:ring-white/15"
               >
                 Kembali ke Rak
               </button>
