@@ -1,5 +1,16 @@
 🧸 Kidowear — Toko Pakaian Anak (0–12 Tahun)
 
+Aplikasi web katalog dan simulasi belanja pakaian anak berbasis front-end yang dibangun dengan fokus pada interaksi visual yang ramah pengguna, rak pakaian interaktif, dukungan mode gelap/terang, serta pengalaman belanja yang responsif di perangkat desktop maupun mobile.
+
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white)
+![React Router](https://img.shields.io/badge/React_Router-SPA-CA4245?style=flat-square&logo=reactrouter&logoColor=white)
+![Deployed on Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
+
+---
+
 Kidowear adalah prototipe aplikasi web e-commerce pakaian anak usia 0–12 tahun berbasis front-end yang dirancang untuk memberikan pengalaman belanja yang ramah orang tua, responsif di perangkat seluler maupun desktop, serta dilengkapi fitur eksplorasi rak baju interaktif dan panduan ukuran yang jelas.
 
 Catatan Portofolio: Aplikasi ini merupakan proyek studi kasus front-end murni. Seluruh data produk, tarif ongkos kirim, dan metode pembayaran berjalan sebagai simulasi sisi klien (client-side) menggunakan localStorage tanpa transaksi finansial sungguhan.
