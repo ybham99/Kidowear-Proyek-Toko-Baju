@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, RotateCcw } from 'lucide-react';
 import { AGE_GROUP_LABELS, PRODUCTS } from '../../data/products';
@@ -144,12 +144,31 @@ function GarmentHangerPhoto({
 export function InteractiveClosetRack() {
   const rackProducts = PRODUCTS.slice(0, 6);
 
-  const [activeIndex, setActiveIndex] = useState(
-    Math.min(3, rackProducts.length - 1),
-  );
+  const [activeIndex, setActiveIndex] = useState(0);
   const [isInspecting, setIsInspecting] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
   const [selectedColorIndex, setSelectedColorIndex] = useState(0);
   const [viewSide, setViewSide] = useState<'front' | 'back'>('front');
+
+  useEffect(() => {
+    if (isInspecting || isPaused || rackProducts.length <= 1) return;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    const intervalId = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % rackProducts.length);
+      setSelectedColorIndex(0);
+      setViewSide('front');
+    }, 3200);
+
+    return () => {
+      window.clearInterval(intervalId);
+    };
+  }, [isInspecting, isPaused, rackProducts.length]);
 
   const activeProduct = rackProducts[activeIndex] ?? rackProducts[0];
   if (!activeProduct) return null;
@@ -177,6 +196,8 @@ export function InteractiveClosetRack() {
   return (
     <section
       aria-label="Rak pakaian anak interaktif"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
       className="relative overflow-hidden rounded-3xl border border-cream-dark bg-linear-to-b from-[#F5F5F4] via-[#EFEFEE] to-[#E7E6E4] px-3 py-6 shadow-xs transition-colors duration-300 dark:from-[#1D202B] dark:via-[#181B24] dark:to-[#13161E] sm:px-8 sm:py-9"
     >
       <div className="flex items-center justify-between">
@@ -348,6 +369,35 @@ export function InteractiveClosetRack() {
             >
               Lihat Detail
             </button>
+
+            <div
+              className="mt-3.5 flex items-center justify-center gap-1.5"
+              role="tablist"
+              aria-label="Pilih gantungan pakaian"
+            >
+              {rackProducts.map((product, idx) => {
+                const isSelected = idx === activeIndex;
+                return (
+                  <button
+                    key={product.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    aria-label={`Tampilkan ${product.name}`}
+                    onClick={() => {
+                      setActiveIndex(idx);
+                      setSelectedColorIndex(0);
+                      setViewSide('front');
+                    }}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      isSelected
+                        ? 'w-5 bg-coral'
+                        : 'w-1.5 bg-charcoal/25 hover:bg-charcoal/50'
+                    }`}
+                  />
+                );
+              })}
+            </div>
           </>
         ) : (
           <div className="animate-page-enter flex flex-col items-center">
